@@ -1,0 +1,216 @@
+.main#profile {
+  display: flex;
+  flex-direction: column;
+}
+main#profile {
+  padding-top: 92px; /* الهيدر (100px) + الناف (40px) */
+}
+
+.head-page {
+  margin-top: 15px;
+}
+
+.cover-image {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  border-radius: 10px;
+  margin-bottom: 130px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.cover-image .profile-image {
+  position: absolute;
+  z-index: 9999;
+  bottom: 0;
+  margin-bottom: -125px;
+  right: 50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  /* outline: 4px solid white; */
+
+  border: 5px solid #f3f4f6;
+
+  overflow: hidden;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 260px;
+  margin-top: -115px;
+  margin-bottom: 100px;
+}
+
+.user-details .user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.user-details .user-info span.user-name {
+  font-size: 25px;
+  font-family: "Amiri-Bold";
+}
+
+.user-details .user-info span.nu-follower {
+  font-size: 18px;
+  color: gray;
+}
+
+.edit-profile-button {
+  margin-left: 50px;
+}
+
+.edit-profile-button button {
+  background-color: var(--miin-color);
+  padding: 5px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  font-family: "KufiArabic";
+  font-size: 16px;
+}
+
+.profile-control-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  border-top: 3px solid var(--miin-color);
+  margin-top: -60px;
+  /* background-color: rgb(230, 230, 230); */
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.profile-control-panel .links-menu ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.profile-control-panel UL li a {
+  font-size: 20px;
+  color: var(--miin-color);
+  padding: 5px;
+}
+
+.active-links-profile-control-panel {
+  border-radius: 10px;
+  background-color: var(--miin-color);
+  color: white !important;
+}
+
+.foot-pege {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 15px;
+  gap: 15px;
+}
+
+.foot-pege aside {
+  overflow: hidden;
+
+  width: 500px;
+  /* height: calc(100vh - 90px);  */
+  position: sticky;
+  top: 90px; /* يبدأ تحت الهيدر */
+  /* background-color: rgb(229, 145, 145); */
+
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.foot-pege .section-1 {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  padding: 15px;
+}
+
+.foot-pege .section-1 .title-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.foot-pege .section-1 .friends-boxs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  gap: 12px;
+  max-height: 340px;
+}
+.foot-pege .section-1 .imgs-boxs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  gap: 12px;
+  max-height: 320px;
+}
+
+.foot-pege .section-1 .friends-boxs .friend-box {
+  width: 130px;
+  height: 165px;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  /* background-color: blueviolet; */
+}
+
+.foot-pege .section-1 .imgs-boxs .photoBox {
+  width: 100px;
+  height: 100px;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.foot-pege .section-1 .friends-boxs .friend-box .friend-img {
+  width: 130px;
+  height: 130px;
+  overflow: hidden;
+}
+
+.foot-pege .section-1 .friends-boxs .friend-box span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 130px;
+  display: block;
+}
+
+.foot-pege .section-1 .friends-boxs .friend-box .friend-img img,
+.foot-pege .section-1 .imgs-boxs .photoBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foot-pege section {
+  overflow: hidden;
+  flex: 1;
+  /* background-color: rgb(142, 73, 73); */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px;
+  padding-top: 15px;
+}

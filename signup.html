@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/sign.css" />
+    <link rel="stylesheet" href="css/min.css" />
+    <title>Sign up | Qurani</title>
+  </head>
+  <body>
+    <div class="main-form">
+      <div class="logo-Sign">
+        <a class="flex-center" href="index.html">
+          <img src="img/logo.png" alt="logo" width="100" />
+          <h1>قراني</h1>
+        </a>
+      </div>
+
+      <form action="">
+        <div class="name-group">
+          <div class="frist-name">
+            <label for=""> الاسم الاول </label>
+            <input type="text" required  autofocus  pattern="[ء-ي]{3,}( [ء-ي]+)*" title="مسموح بالحروف العربية فقط ولا يقل الاسم عن 3 احرف" />
+          </div>
+
+          <div class="last-name">
+            <label for=""> الاسم الثاني </label>
+            <input type="text" required   pattern="[ء-ي]{3,}( [ء-ي]+)*"  title="مسموح بالحروف العربية فقط ولا يقل الاسم عن 3 احرف"   />
+          </div>
+        </div>
+
+        <label for="">رقم الهاتف </label>
+
+        <input type="text" required  pattern="(010|015|012|011)[0-9]{8}" maxlength="11" minlength="11"  title="رقم الهاتف يجب ان يبداء ب 011 | 012 | 010 | 015 ولا يتخطي 11 رقم"  />
+
+        <label for="">البريد الالكتروني </label>
+        <input type="email" required     />
+
+        <label for="">اسم المستخدم</label>
+        <input type="text" required   pattern="@[a-z][a-z0-9]{3,19}(?:[._][a-z0-9]+)*"  title="يلزم كتابة علامة @ في البداية قبل الاسم وأن لا يقل الاسم عن 3 أحرف انجليزية صغيرة"  />
+
+        <label for="">كلمة مرور جديدة</label>
+        <input type="password" required    pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#%$]).{8,}"  title="يجب ان تحتوي كلمة المرور علي الاقل حرف صغير وحرف كبير وارقام ورموز @#$% فقط ولاتقل عن 8 حروف"                   />
+
+        <label for="">تأكيد كلمة المرور</label>
+        <input type="password" required        pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#%$]).{8,}"       title="يجب ان تحتوي كلمة المرور علي الاقل حرف صغير وحرف كبير وارقام ورموز @#$% فقط ولاتقل عن 8 حروف"               />
+
+        <button>انشاء حساب جديد</button>       
+
+
+      <span class="link-form">            
+<a href="signin.html">تسجيل لدخول </a>
+
+
+        </span>
+
+
+
+
+      </form>
+    </div>
+  </body>
+</html>

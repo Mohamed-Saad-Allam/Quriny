@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/sign.css" />
+    <link rel="stylesheet" href="css/min.css" />
+    <title>Sign in | Qurani</title>
+  </head>
+  <body>
+    <div class="main-form">
+      <div class="logo-Sign">
+        <a class="flex-center" href="index.html">
+          <img src="img/logo.png" alt="logo" width="100" />
+          <h1>قراني</h1>
+        </a>
+      </div>
+
+      <form action="">
+        <label for="">رقم الهاتف او البريد الالكتروني</label>
+        <input type="text" required />
+
+        <label for=""> كلمة المرور</label>
+        <input
+          type="password"
+          required
+          pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#%$]).{8,}"
+          title="يجب ان تحتوي كلمة المرور علي الاقل حرف صغير وحرف كبير وارقام ورموز @#$% فقط ولاتقل عن 8 حروف"
+        />
+
+        <button>تسجيل دخول</button>
+
+        <span class="link-form">
+          <a href="confirm-mail.html">نسيت كلمة المرور؟</a>
+        </span>
+
+        <button class="go-page"><a href="signup.html"> انشاء حساب </a></button>
+      </form>
+    </div>
+  </body>
+</html>

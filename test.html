@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم موقع قرأني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #14532d;
+            --secondary-color: #d4af37;
+            --accent-color: #37866b;
+            --dark-color: #064e3b;
+            --light-color: #f3f4f6;
+            --text-dark: #333;
+            --text-light: #fff;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-dark);
+            direction: rtl;
+        }
+
+        /* التخطيط الرئيسي */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark-color);
+            color: var(--text-light);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--primary-color);
+        }
+
+        .sidebar-header h2 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .sidebar-header p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: 15px 0;
+        }
+
+        .menu-item {
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            border-right: 3px solid transparent;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .menu-item.active {
+            background: rgba(255, 255, 255, 0.12);
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .menu-item i {
+            margin-left: 12px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sub-menu {
+            padding-right: 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .sub-menu.open {
+            max-height: 500px;
+        }
+
+        .sub-menu-item {
+            padding: 12px 0;
+            color: #ddd;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sub-menu-item:hover {
+            color: var(--secondary-color);
+        }
+
+        .sub-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            flex: 1;
+            margin-right: var(--sidebar-width);
+            padding: 20px;
+        }
+
+        /* الهيدر */
+        .header {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 12px;
+            font-size: 20px;
+        }
+
+        .user-details h4 {
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* بطاقات الإحصائيات */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-left: 15px;
+        }
+
+        .stat-content h3 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .stat-content p {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* الجداول */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 14px 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .user-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-banned {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-buttons button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .action-buttons i {
+            margin-left: 5px;
+        }
+
+        .btn-edit {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-ban {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-view {
+            background: #2196f3;
+            color: white;
+        }
+
+        /* الرسوم البيانية */
+        .charts-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .chart-title {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* نماذج الحظر */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 450px;
+            max-width: 90%;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        .close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-color);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* الوقت والتاريخ الإسلامي */
+        .islamic-info {
+            display: flex;
+            justify-content: space-between;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .prayer-time, .hijri-date {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .prayer-time h3, .hijri-date h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+        }
+
+        .prayer-time p, .hijri-date p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* التجاوب */
+        @media (max-width: 1200px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+            }
+            
+            .sidebar .menu-text,
+            .sidebar-header h2,
+            .sidebar-header p {
+                display: none;
+            }
+            
+            .main-content {
+                margin-right: 70px;
+            }
+            
+            .menu-item {
+                justify-content: center;
+                padding: 16px 10px;
+            }
+            
+            .menu-item i {
+                margin-left: 0;
+                font-size: 20px;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .user-avatar {
+                margin-left: 0;
+            }
+            
+            .islamic-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>لوحة التحكم</h2>
+                <p>موقع قرأني</p>
+            </div>
+            <div class="sidebar-menu">
+                <div class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span class="menu-text">الرئيسية</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="menu-text">الإحصائيات</span>
+                </div>
+                <div class="menu-item menu-toggle">
+                    <i class="fas fa-users"></i>
+                    <span class="menu-text">إدارة المستخدمين</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="sub-menu open">
+                    <div class="sub-menu-item">جميع المستخدمين</div>
+                    <div class="sub-menu-item">المستخدمون النشطون</div>
+                    <div class="sub-menu-item">المستخدمون المحظورون</div>
+                    <div class="sub-menu-item">إضافة مستخدم جديد</div>
+                </div>
+                <div class="menu-item menu-toggle">
+                    <i class="fas fa-newspaper"></i>
+                    <span class="menu-text">إدارة المحتوى</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="sub-menu">
+                    <div class="sub-menu-item">المقالات</div>
+                    <div class="sub-menu-item">البوستات</div>
+                    <div class="sub-menu-item">التعليقات</div>
+                    <div class="sub-menu-item">الوسائط</div>
+                </div>
+                <div class="menu-item menu-toggle">
+                    <i class="fas fa-book-open"></i>
+                    <span class="menu-text">المحتوى الإسلامي</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="sub-menu">
+                    <div class="sub-menu-item">الأذكار اليومية</div>
+                    <div class="sub-menu-item">الفتاوى</div>
+                    <div class="sub-menu-item">المكتبة الإسلامية</div>
+                    <div class="sub-menu-item">المناسبات</div>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span class="menu-text">البلاغات</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span class="menu-text">الإعدادات</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="menu-text">تسجيل الخروج</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <!-- الهيدر -->
+            <div class="header">
+                <h1>مرحباً بك في لوحة التحكم</h1>
+                <div class="user-info">
+                    <div class="user-details">
+                        <h4>مدير النظام</h4>
+                        <p>آخر دخول: اليوم 10:30 ص</p>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المعلومات الإسلامية -->
+            <div class="islamic-info">
+                <div class="prayer-time">
+                    <h3>وقت الصلاة القادمة</h3>
+                    <p>العصر: 03:45 م</p>
+                </div>
+                <div class="hijri-date">
+                    <h3>التاريخ الهجري</h3>
+                    <p>25 رمضان 1445 هـ</p>
+                </div>
+            </div>
+
+            <!-- إحصائيات سريعة -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e3f2fd; color: #1976d2;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>1,245</h3>
+                        <p>إجمالي المستخدمين</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #e8f5e9; color: #388e3c;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>568</h3>
+                        <p>المقالات المنشورة</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fff3e0; color: #f57c00;">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>24,879</h3>
+                        <p>مشاهدات الصفحات</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #fbe9e7; color: #d84315;">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>27</h3>
+                        <p>المستخدمون المحظورون</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرسوم البيانية -->
+            <div class="charts-row">
+                <div class="chart-container">
+                    <div class="chart-title">نمو المستخدمين خلال الشهر</div>
+                    <canvas id="userGrowthChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">توزيع المحتوى</div>
+                    <canvas id="contentDistributionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- جدول المستخدمين -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>إدارة المستخدمين</h2>
+                    <button class="btn btn-primary">إضافة مستخدم جديد</button>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم المستخدم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الحالة</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>أحمد محمد</td>
+                                <td>ahmed@example.com</td>
+                                <td><span class="user-status status-active">نشط</span></td>
+                                <td>2023-10-15</td>
+                                <td class="action-buttons">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                                    <button class="btn-ban" onclick="openBanModal('temp')"><i class="fas fa-ban"></i> حظر</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>محمد علي</td>
+                                <td>mohamed@example.com</td>
+                                <td><span class="user-status status-banned">محظور</span></td>
+                                <td>2023-09-22</td>
+                                <td class="action-buttons">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                                    <button class="btn-ban" onclick="openBanModal('temp')"><i class="fas fa-ban"></i> حظر</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>سارة عبدالله</td>
+                                <td>sara@example.com</td>
+                                <td><span class="user-status status-active">نشط</span></td>
+                                <td>2023-11-05</td>
+                                <td class="action-buttons">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                                    <button class="btn-ban" onclick="openBanModal('perm')"><i class="fas fa-ban"></i> حظر</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>فاطمة إبراهيم</td>
+                                <td>fatma@example.com</td>
+                                <td><span class="user-status status-pending">معلق</span></td>
+                                <td>2023-12-10</td>
+                                <td class="action-buttons">
+                                    <button class="btn-view"><i class="fas fa-eye"></i> عرض</button>
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> تعديل</button>
+                                    <button class="btn-ban" onclick="openBanModal('temp')"><i class="fas fa-ban"></i> حظر</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- إحصائيات إضافية -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>إحصائيات الموقع</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f3e5f5; color: #9c27b0;">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>3,452</h3>
+                                <p>التعليقات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e0f2f1; color: #00796b;">
+                                <i class="fas fa-share"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,987</h3>
+                                <p>المشاركات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e8eaf6; color: #303f9f;">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>4,321</h3>
+                                <p>التحميلات</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة حظر مستخدم -->
+    <div id="banModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">حظر مستخدم</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="userSelect">اختر المستخدم</label>
+                    <select id="userSelect">
+                        <option value="1">أحمد محمد (ahmed@example.com)</option>
+                        <option value="2">محمد علي (mohamed@example.com)</option>
+                        <option value="3">سارة عبدالله (sara@example.com)</option>
+                        <option value="4">فاطمة إبراهيم (fatma@example.com)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="banType">نوع الحظر</label>
+                    <select id="banType" onchange="toggleBanDuration()">
+                        <option value="temp">حظر مؤقت</option>
+                        <option value="perm">حظر دائم</option>
+                    </select>
+                </div>
+                <div class="form-group" id="durationField">
+                    <label for="banDuration">مدة الحظر</label>
+                    <select id="banDuration">
+                        <option value="1">يوم واحد</option>
+                        <option value="3">3 أيام</option>
+                        <option value="7">أسبوع</option>
+                        <option value="30">شهر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="banReason">سبب الحظر</label>
+                    <textarea id="banReason" rows="3" placeholder="أدخل سبب الحظر..."></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button class="btn btn-secondary" onclick="closeModal()">إلغاء</button>
+                    <button class="btn btn-primary" onclick="submitBan()">تأكيد الحظر</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // فتح وإغلاق النوافذ المنبثقة
+        function openBanModal(type) {
+            const modal = document.getElementById('banModal');
+            const banType = document.getElementById('banType');
+            
+            if (type === 'perm') {
+                banType.value = 'perm';
+                toggleBanDuration();
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('banModal').style.display = 'none';
+        }
+
+        function toggleBanDuration() {
+            const banType = document.getElementById('banType').value;
+            const durationField = document.getElementById('durationField');
+            
+            if (banType === 'perm') {
+                durationField.style.display = 'none';
+            } else {
+                durationField.style.display = 'block';
+            }
+        }
+
+        function submitBan() {
+            const banType = document.getElementById('banType').value;
+            const banReason = document.getElementById('banReason').value;
+            let banDuration = null;
+            
+            if (banType === 'temp') {
+                banDuration = document.getElementById('banDuration').value;
+                alert(`تم حظر المستخدم مؤقتًا لمدة ${banDuration} أيام بسبب: ${banReason}`);
+            } else {
+                alert(`تم حظر المستخدم بشكل دائم بسبب: ${banReason}`);
+            }
+            
+            closeModal();
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        window.onclick = function(event) {
+            const modal = document.getElementById('banModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // تفعيل القوائم الفرعية
+        document.querySelectorAll('.menu-toggle').forEach(item => {
+            item.addEventListener('click', event => {
+                const submenu = item.nextElementSibling;
+                submenu.classList.toggle('open');
+                
+                const icon = item.querySelector('.fa-chevron-down');
+                if (icon) {
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                }
+            });
+        });
+
+        // الرسوم البيانية
+        document.addEventListener('DOMContentLoaded', function() {
+            // رسم بياني لنمو المستخدمين
+            const userGrowthCtx = document.getElementById('userGrowthChart').getContext('2d');
+            const userGrowthChart = new Chart(userGrowthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['1 أكتوبر', '5 أكتوبر', '10 أكتوبر', '15 أكتوبر', '20 أكتوبر', '25 أكتوبر', '30 أكتوبر'],
+                    datasets: [{
+                        label: 'عدد المستخدمين',
+                        data: [850, 900, 930, 1000, 1050, 1120, 1245],
+                        borderColor: '#14532d',
+                        backgroundColor: 'rgba(20, 83, 45, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    }
+                }
+            });
+
+            // رسم بياني لتوزيع المحتوى
+            const contentDistributionCtx = document.getElementById('contentDistributionChart').getContext('2d');
+            const contentDistributionChart = new Chart(contentDistributionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['مقالات', 'فيديوهات', 'صور', 'تعليقات'],
+                    datasets: [{
+                        data: [35, 25, 20, 20],
+                        backgroundColor: [
+                            '#14532d',
+                            '#d4af37',
+                            '#37866b',
+                            '#064e3b'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

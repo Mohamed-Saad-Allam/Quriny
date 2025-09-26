@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.main-form {
+  background-color: #14532d;
+  width: 500px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  height: 100vh;
+  /* background-color: rgb(255, 0, 0) !important; */
+}
+
+/* .logo-Sign a {
+  display: flex;
+  flex-direction: column;
+} */
+
+.logo-Sign a h1 {
+display: none;
+}
+
+input {
+  width: 410px;
+  height: 40px;
+  border-radius: 10px;
+  outline: none;
+  border: none;
+  /* background-color: #f0f2f5;  */
+  padding-right: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: "Amiri-Bold";
+}
+
+button {
+  background-color: #d4af37;
+  height: 40px;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  color: black;
+  font-size: 20px;
+  font-family: "KufiArabic";
+  margin-top: 30px;
+  margin-bottom: 30px;
+  cursor: pointer;
+}
+
+label {
+  color: white;
+  font-size: 20px;
+  margin-bottom: 2px;
+  margin-top: 7px;
+}
+
+form {
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.name-group {
+  width: 410px;
+  /* background-color: #d4af37; */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.name-group input {
+  width: 200px;
+}
+
+.last-name,
+.frist-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.link-form {
+  text-align: center;
+  font-family: "KufiArabic";
+  margin-top: -15px;
+  margin-bottom: 10px;
+}
+
+.link-form a {
+  font-size: 20px;
+  color: rgb(4, 0, 255);
+}
+
+button.go-page {
+  margin-top: -1px;
+  background-color: #168b6c;
+}
+
+button.go-page a {
+  color: #f7bd00;
+}
+
+.group-inpout input {
+  width: 40px;
+  font-size: 20px;
+  font-weight: bold;
+  padding-right: 15px;
+}
+
+form h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.group-inpout {
+  width: 410px;
+  /* background-color: #f7bd00; */
+  text-align: center;
+}
+
+form p {
+  text-align: center;
+  font-family: "KufiArabic";
+  max-width: 410px;
+  font-size: 20px;
+  color: white;
+  line-height: 1.5;
+  margin-top: 30px;
+}

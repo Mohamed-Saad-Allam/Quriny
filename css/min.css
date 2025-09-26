@@ -1,0 +1,907 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  list-style: none;
+}
+
+body {
+  direction: rtl;
+  font-family: "Amiri-Bold";
+  background-color: #f3f4f6;
+}
+
+@font-face {
+  font-family: "Amiri-Bold";
+  src: url("../fonts/Amiri-Bold.ttf");
+}
+
+@font-face {
+  font-family: "KufiArabic";
+  src: url("../fonts/NotoKufiArabic-VariableFont_wght.ttf");
+}
+
+:root {
+  --miin-color: #14532d;
+  --sacnd-color: #d4af37;
+  --nav-back: #064e3b;
+}
+
+/* start gloabale rulse */
+
+.flex-center {
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: 1400px;
+  margin: 0 auto;
+}
+
+.Link-is-active {
+  color: var(--sacnd-color);
+  /* font-family: "KufiArabic"; */
+}
+
+.button-icon {
+  display: flex;
+  align-items: center;
+  background-color: #37866b;
+  color: white;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 18px;
+  width: fit-content;
+}
+
+.card {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 2px solid #d7d7d7;
+  background-color: white;
+  box-shadow: -1px -1px 20px 1px rgba(128, 128, 128, 0.586);
+  /* #00000042 */
+}
+
+/* start header   */
+
+header {
+  position: fixed;
+  z-index: 99999999;
+  width: 100%;
+  height: 92px;
+  border-bottom: 1px solid transparent;
+}
+
+.head .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  height: 50px;
+  border-bottom: 2px solid var(--sacnd-color);
+  background-color: var(--miin-color);
+}
+
+header .head .logo h1 {
+  font-size: 26px;
+  color: var(--sacnd-color);
+}
+
+header .head .search {
+  justify-content: center;
+  position: relative;
+}
+.search a i {
+  font-size: 18px;
+  color: rgb(184, 184, 184);
+}
+
+.search a i.fa-magnifying-glass {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+}
+.search a i.fa-microphone {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+}
+
+.search input {
+  height: 35px;
+  width: 400px;
+  border-radius: 15px;
+  outline: none;
+  border: 1px solid rgb(184, 184, 184);
+  padding: 0 50px;
+  background-color: transparent;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.profile-icon ul {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.profile-icon ul li a i {
+  color: var(--sacnd-color);
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* end header  */
+
+/* start nav  */
+nav {
+  height: 40px;
+  overflow: hidden;
+  background-color: var(--nav-back);
+}
+
+nav .flex-center {
+  height: 40px;
+  justify-content: center;
+}
+
+nav .flex-center ul {
+  gap: 30px;
+}
+
+nav ul li a {
+  color: white;
+  font-size: 16px;
+  font-family: "KufiArabic";
+}
+
+/* end nav  */
+
+/* start main */
+main#home .container {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+main#home {
+  padding-top: 92px; /* الهيدر (100px) + الناف (40px) */
+}
+
+#home aside {
+  overflow: hidden;
+  height: calc(100vh - 92px);
+  width: 300px;
+  /* background-color: #ffffff; */
+  /* border-radius: 10px; */
+  position: sticky;
+  top: 92px;
+  /* box-shadow: 0px 0px 12px 5px rgb(0 0 0 / 31%); */
+}
+
+#home section {
+  overflow: hidden;
+  flex: 1;
+  /* background-color: #ffffff; */
+  /* border-radius: 10px; */
+  /* margin-bottom: 40px; */
+}
+
+/* end min */
+
+/* start saidebar-r */
+.sidebar-r {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-r .section-one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-r .section-two {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+summary i,
+.sidebar-r .section-two ul li a i {
+  color: var(--miin-color);
+  font-size: 25px;
+  margin-left: 10px;
+}
+
+summary,
+.sidebar-r .section-two a {
+  color: black;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-r .section-two ul {
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-r .section-two ul li {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+details {
+  display: flex;
+  flex-direction: column;
+}
+
+details ul {
+  background-color: #f3f4f6 !important;
+}
+
+.section-three {
+  margin-top: auto;
+  text-align: center;
+  color: var(--nav-back);
+}
+
+/* start sction */
+section.home {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0px 15px 15px 15px;
+}
+
+section.home .story {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 7px;
+  margin-top: 15px;
+  overflow-x: scroll;
+  scrollbar-width: none; /* فايرفوكس */
+  -ms-overflow-style: none; /* إنترنت إكسبلورر و Edge القديم */
+}
+
+section.home .story::-webkit-scrollbar {
+  display: none; /* كروم، سفاري، أوبرا */
+}
+
+.create-story .main-content img {
+  height: 75%;
+}
+
+.create-story .user-name-story {
+  color: black;
+  position: relative;
+  bottom: 30px;
+  font-size: 18px;
+}
+
+.create-story {
+  text-align: center;
+}
+
+.create-story .create-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  outline: 5px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  position: absolute;
+  top: 63%;
+  left: 33%;
+  background-color: var(--miin-color);
+  overflow: hidden;
+  color: white;
+}
+
+.create-story,
+.content-story {
+  width: 120px;
+  position: relative;
+  overflow: hidden;
+  height: 200px;
+  cursor: pointer;
+  border-radius: 10px;
+  flex: 0 0 120px;
+  background-color: white;
+}
+
+.user-img-story {
+  position: absolute;
+  overflow: hidden;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid rgb(0, 89, 255);
+  cursor: pointer;
+  margin: 5px;
+  z-index: 9999;
+}
+
+.user-img-story img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.user-name-story {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 10px;
+  margin-right: 5px;
+  color: white;
+  font-size: 14px;
+  z-index: 9999;
+  /* width: 100%;
+height: fit-content;
+text-overflow: ellipsis; */
+}
+
+.main-content {
+  width: 100%;
+  height: 100%;
+}
+
+.main-content img,
+.main-content video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.over-lay {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.185);
+}
+
+.fixed-article-create-post {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  /* background-color: white;  */
+  /* border: 2px solid gray;  */
+  margin-top: 30px;
+}
+
+.create-post-data {
+  border-bottom: 2px solid gainsboro;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.create-post-my-img-profile {
+  width: 50px;
+  height: 50px;
+  border: 2px solid grey;
+  border-radius: 50%;
+  background-color: #d4af37;
+  overflow: hidden;
+}
+
+.create-post-my-img-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.create-post-input input {
+  width: 400px;
+  height: 40px;
+  border-radius: 20px;
+  outline: none;
+  border: 1px solid #dcdcddde;
+  background-color: #f0f2f5;
+  padding-right: 15px;
+  font-size: 18px;
+  margin-right: 20px;
+}
+
+.create-post-buttons {
+  margin-top: 10px;
+  width: 100%;
+  /* height: 100%;  */
+  /* background-color: #14532d; */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.create-post-buttons span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.create-post-buttons span i {
+  font-size: 25px;
+  color: var(--miin-color);
+  margin-left: 5px;
+}
+
+.post {
+  display: flex;
+  flex-direction: column;
+
+  /* align-items: center; */
+}
+
+.head-post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+  /* background-color: #14532d; */
+}
+
+.info-post {
+  display: flex;
+  align-items: center;
+}
+
+.img-user-post {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.img-user-post img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name-user-post {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.name-user-post .name {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.name-user-post .date-post {
+  font-size: 12px;
+  font-weight: bold;
+  color: rgb(107, 107, 107);
+}
+
+.button-post {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  color: var(--miin-color);
+}
+
+.button-post span {
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.button-post span:last-child {
+  margin-left: 0;
+}
+
+.main-post {
+  display: flex;
+  flex-direction: column;
+  /* align-items: center; */
+}
+
+.main-post .post-text {
+  font-family: "KufiArabic";
+  padding: 10px;
+}
+
+.main-post .media-post {
+  margin-top: 5px;
+  width: 100%;
+  height: 300px; /* مربع ثابت */
+  overflow: hidden; /* يخفي الزيادات */
+}
+
+.main-post .media-post video {
+  width: 100%;
+  height: 100%; /* يتمدد مع الكونتينر */
+  object-fit: cover; /* يملأ المربع مع الحفاظ على التناسب */
+}
+
+.main-post .media-post img {
+  width: 100%;
+  height: 100%; /* يتمدد مع الكونتينر */
+  object-fit: contain; /* يملأ المربع مع الحفاظ على التناسب */
+}
+
+.foot-post {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 30px 10px 5px 10px;
+  border-top: 1px solid rgb(201, 201, 201);
+  padding: 5px;
+}
+
+.foot-post span {
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.foot-post span i {
+  font-size: 23px;
+  color: var(--miin-color);
+  margin-left: 3px;
+}
+
+/* انيميشن تحميل البوست */
+/* شكل التحميل */
+/* شكل التحميل */
+/* ================== */
+/* skeleton */
+.skeleton {
+  position: absolute;
+  border-radius: 10px;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #e6e6e6 25%, #ffffff 50%, #e6e6e6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s linear 4,
+    skeleton-hide 0.3s linear 6s forwards;
+}
+
+/* حركة التحميل */
+@keyframes skeleton-loading {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* اخفاء الـ skeleton */
+@keyframes skeleton-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* صورة المستخدم */
+.img-user-post {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.img-user-post img {
+  border-radius: 50%;
+  object-fit: cover;
+
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s; /* بعد ما يختفي الـ skeleton */
+}
+
+.media-post {
+  position: relative;
+  /* border-radius: 10px; */
+  overflow: hidden;
+}
+
+/* skeleton للبوست */
+.media-post .skeleton {
+  position: absolute;
+  inset: 0;
+  /* border-radius: 10px; */
+  background: linear-gradient(90deg, #e6e6e6 25%, #ffffff 50%, #e6e6e6 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s linear 4,
+    skeleton-hide 0.3s linear 6s forwards;
+}
+
+/* صورة البوست */
+.media-post img {
+  object-fit: cover;
+  border-radius: 10px;
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+/* الاسم */
+.name-user-post .name {
+  position: relative;
+  display: block;
+}
+.name-user-post .name .skeleton {
+  width: 130px;
+  height: 14px;
+  margin-top: 5px;
+  margin-bottom: -5px;
+}
+.name-user-post .name span {
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+/* التاريخ */
+.name-user-post .date-post {
+  position: relative;
+}
+.name-user-post .date-post .skeleton {
+  width: 60px;
+  height: 12px;
+}
+.name-user-post .date-post span {
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+/* زرار الاكشن */
+.button-post {
+  position: relative;
+}
+.button-post .skeleton {
+  width: 66px;
+  height: 30px;
+}
+.button-post span {
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+/* النص */
+.post-text {
+  /* margin: 10px 0; */
+  position: relative;
+}
+.post-text .skeleton {
+  width: 100%;
+  height: 30px;
+  margin-top: 10px;
+}
+.post-text p {
+  opacity: 0;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+/* الفوتر */
+.foot-post div {
+  position: relative;
+}
+.foot-post div .skeleton {
+  margin-top: 15px;
+  margin-bottom: -25px;
+  width: 80px;
+  height: 18px;
+}
+.foot-post div span {
+  opacity: 0;
+  margin-top: -15px;
+  visibility: hidden;
+  animation: show-post 0.8s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes show-post {
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.suggest {
+  display: flex;
+  flex-direction: column;
+}
+
+.suggest .top-part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+}
+
+.suggest .top-part .name-suggest {
+  font-size: 20px;
+}
+
+.suggest .top-part .icon-more,
+.suggest .top-part .icon-suggest {
+  color: var(--miin-color);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.suggest .top-part .type-suggest {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.suggest .middle-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  overflow-x: scroll;
+  scrollbar-width: none; /* فايرفوكس */
+  -ms-overflow-style: none;
+}
+
+.suggest .middle-part::-webkit-scrollbar {
+  display: none; /* كروم، سفاري، أوبرا */
+}
+
+.suggest .middle-part .box-user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 170px;
+  height: 300px;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid var(--miin-color);
+  border-radius: 10px;
+  flex: 0 0 170px;
+}
+
+.suggest .middle-part .box-user-info .user-img-suggest {
+  width: 100%;
+  height: 65%;
+  overflow: hidden;
+}
+
+.suggest .middle-part .box-user-info .user-img-suggest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.suggest .middle-part .box-user-info .name-user-suggest {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 18px;
+  overflow: hidden;
+}
+
+.suggest .middle-part .box-user-info .name-user-suggest span {
+  padding: 10px;
+}
+
+.suggest .middle-part .box-user-info .but-follow {
+  width: 100%;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.suggest .middle-part .box-user-info .but-follow button {
+  width: 100%;
+  height: 30px;
+  border-radius: 7px;
+  cursor: pointer;
+  background-color: var(--miin-color);
+  color: white;
+  font-size: 20px;
+  border: none;
+  outline: none;
+  font-family: "Amiri-Bold";
+  margin-bottom: 10px;
+}
+
+.suggest .bottom-part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.suggest .bottom-part .links-suggest-part a {
+  font-size: 18px;
+  color: blue;
+  font-weight: bold;
+}
+
+/* start saidebar-l */
+
+.sidebar-l {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-info-data {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  /* border: 2px solid #e4e5e6; */
+  background-color: white;
+}
+
+.user-profile-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.user-profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-profile-data {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 5px;
+}
+
+span.edit-profile-icon {
+  margin-right: auto;
+}
+
+span.edit-profile-icon i {
+  font-size: 25px;
+  color: var(--miin-color);
+  /* cursor: pointer; */
+}
